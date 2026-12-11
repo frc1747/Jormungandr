@@ -223,4 +223,11 @@ public final class Constants {
         new ReplanningConfig(false, false) 
       );*/
   } 
+
+  public static class LightConstants {
+    public static final int SPARKID = 0;
+    public static final double LIGHTCHASEPTTRN = 0.01;
+    public static final double LARSONPTTRN = -0.01;
+    public static final double STROBEPTTRN = 0.35;
+  }
 }

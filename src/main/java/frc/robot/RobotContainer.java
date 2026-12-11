@@ -18,6 +18,7 @@ import frc.robot.commands.Autoscommands.IntakeAutos;
 import frc.robot.commands.Autoscommands.ShootAuto;
 import frc.robot.commands.Teleop.TeleopSwerve;
 import frc.robot.commands.Teleop.intakeMove;
+import frc.robot.subsystems.BlinkinLights;
 import frc.robot.subsystems.Drivetrain;
 import frc.robot.util.Alert;
 import frc.robot.util.Alert.AlertType;
@@ -63,6 +64,7 @@ public class RobotContainer {
   public final Intake intake = new Intake();
   public final Drivetrain drivetrain = new Drivetrain();
   public final Feeder feeder = new Feeder();
+  public final BlinkinLights blinkin = new BlinkinLights(Constants.LightConstants.SPARKID);
 
   // Braden failing to code
 
@@ -221,6 +223,9 @@ public class RobotContainer {
 
     new JoystickButton(operator, XboxController.Button.kLeftBumper.value)
       .onTrue(new ResetIntake(pIntake));
+
+    new JoystickButton(operator, XboxController.Button.kRightBumper.value).onTrue(blinkin.setPatternCommand());
+    
   }
   
 
